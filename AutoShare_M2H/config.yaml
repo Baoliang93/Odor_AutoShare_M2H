@@ -1,0 +1,81 @@
+project:
+  seed: 20260828
+  target_species: homo sapiens
+  auxiliary_species: mus musculus
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  results_dir: results/autoshare_v2
+
+features:
+  receptor_cluster_similarity: 0.70
+  full_sequence_max_length: 360
+  module_max_length: 80
+  require_valid_modules: true
+
+splits:
+  names: [publication, receptor_cold, scaffold_cold, double_cold]
+  train_fraction: 0.60
+  validation_fraction: 0.20
+  test_fraction: 0.20
+  search_trials: 300
+  minimum_test_positives: 25
+
+model:
+  hidden_dim: 128
+  mpnn_layers: 3
+  dropout: 0.15
+  adapter_rank: 16
+
+training:
+  seeds: [11]
+  batch_size: 128
+  epochs: 30
+  early_stopping_patience: 6
+  minimum_improvement: 0.0001
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  mouse_loss_weight: 0.50
+  positive_weight_cap: 20.0
+  gradient_clip_norm: 5.0
+  max_steps_per_epoch: null
+
+architecture_search:
+  folds: 3
+  anchor_epochs: 12
+  warmup_epochs: 2
+  search_epochs: 8
+  max_steps_per_epoch: 80
+  gate_learning_rate: 0.01
+  virtual_mouse_lr: 0.001
+  sparsity_weight: 0.0001
+  binary_weight: 0.001
+  vote_threshold: 0.50
+  consensus_votes: 2
+  consensus_probability: 0.60
+  meta_train_fraction: 0.70
+  meta_validation_fraction: 0.15
+  meta_test_fraction: 0.15
+  meta_search_trials: 240
+  meta_minimum_positives: 5
+
+analysis:
+  bootstrap_iterations: 1000
+
+experiments:
+  models: [human_only, naive_pool, fixed_tm67, autoshare_v2, v2_no_mouse, v2_within_shuffle, v2_global_shuffle, random_matched]
+
+smoke:
+  splits: [receptor_cold]
+  models: [human_only, naive_pool, autoshare_v2, v2_no_mouse, v2_within_shuffle]
+  seeds: [11]
+  epochs: 2
+  anchor_epochs: 2
+  warmup_epochs: 1
+  search_epochs: 1
+  search_folds: 2
+  search_trials: 60
+  meta_search_trials: 60
+  bootstrap_iterations: 20
+  max_steps_per_epoch: 2

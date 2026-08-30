@@ -1,0 +1,46 @@
+{
+  "rows": 51912,
+  "rows_with_valid_modules": 47590,
+  "excluded_invalid_module_rows": 4322,
+  "valid_module_fraction": 0.9167437201417784,
+  "candidate_modules": [
+    "nterm",
+    "tm1",
+    "icl1",
+    "tm2",
+    "ecl1",
+    "tm3",
+    "icl2",
+    "tm4",
+    "ecl2",
+    "tm5",
+    "icl3",
+    "tm6",
+    "ecl3",
+    "tm7",
+    "cterm"
+  ],
+  "rows_by_species": {
+    "homo sapiens": 41687,
+    "mus musculus": 10225
+  },
+  "valid_rows_by_species": {
+    "homo sapiens": 40288,
+    "mus musculus": 7302
+  },
+  "positives_by_species": {
+    "homo sapiens": 2233,
+    "mus musculus": 442
+  },
+  "molecules_by_species": {
+    "homo sapiens": 663,
+    "mus musculus": 284
+  },
+  "receptors_by_species": {
+    "homo sapiens": 1161,
+    "mus musculus": 130
+  },
+  "canonical_pairs_unique": true,
+  "binary_labels": true,
+  "all_checks_pass": true
+}

@@ -1,0 +1,66 @@
+CUDA_VISIBLE_DEVICES=2
+torch 2.8.0+cu128 cuda True
+...                                                                      [100%]
+3 passed in 1.18s
+{
+  "rows": 51912,
+  "rows_with_valid_modules": 47590,
+  "excluded_invalid_module_rows": 4322,
+  "valid_module_fraction": 0.9167437201417784,
+  "candidate_modules": [
+    "nterm",
+    "tm1",
+    "icl1",
+    "tm2",
+    "ecl1",
+    "tm3",
+    "icl2",
+    "tm4",
+    "ecl2",
+    "tm5",
+    "icl3",
+    "tm6",
+    "ecl3",
+    "tm7",
+    "cterm"
+  ],
+  "rows_by_species": {
+    "homo sapiens": 41687,
+    "mus musculus": 10225
+  },
+  "valid_rows_by_species": {
+    "homo sapiens": 40288,
+    "mus musculus": 7302
+  },
+  "positives_by_species": {
+    "homo sapiens": 2233,
+    "mus musculus": 442
+  },
+  "molecules_by_species": {
+    "homo sapiens": 663,
+    "mus musculus": 284
+  },
+  "receptors_by_species": {
+    "homo sapiens": 1161,
+    "mus musculus": 130
+  },
+  "canonical_pairs_unique": true,
+  "binary_labels": true,
+  "all_checks_pass": true
+}
+Finished 32 runs on cuda; results: /home/zly/siyi/baoliang/M2OR_AutoShare_OR_v2/results/autoshare_v2
+{
+  "mode": "full",
+  "checks": {
+    "complete_grid": true,
+    "metadata_complete": true,
+    "metrics_finite": true,
+    "outer_splits_pass": true,
+    "predictions_valid": true,
+    "same_policy_for_auto_controls": true,
+    "shuffles_changed_labels": true,
+    "summary_exists": true
+  },
+  "all_checks_pass": true
+}
+Completed: /home/zly/siyi/baoliang/M2OR_AutoShare_OR_v2/results/autoshare_v2
